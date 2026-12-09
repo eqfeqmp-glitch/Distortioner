@@ -1,0 +1,23 @@
+PUBLISH THIS PROJECT TO YOUR GITHUB REPOSITORY
+
+The repository https://github.com/eqfeqmp-glitch/Distortioner is currently
+empty. To populate it and start the Windows build automatically:
+
+1. Install Git for Windows if it is not already installed:
+   https://git-scm.com/download/win
+   The standard installer includes Git Credential Manager. On first push,
+   Git may open a browser so you can sign in to GitHub.
+2. Extract this ZIP to a normal folder.
+3. Double-click PUBLISH_TO_GITHUB.bat.
+4. When the script finishes, it opens the repository's Actions page. The
+   commit to main automatically starts the Windows executable build.
+5. Return to the ChatGPT conversation and say the upload is complete. The
+   build run and its artifact can then be checked.
+
+The script clones only the named repository, copies these project files into
+it, creates a commit, and pushes that commit to the main branch. It does not
+ask for or store a GitHub password or token.
+
+If you prefer not to run the script, you can use GitHub Desktop to clone the
+repository, copy the contents of this extracted folder into the clone, commit,
+and push to main.

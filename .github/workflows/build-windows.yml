@@ -1,0 +1,53 @@
+name: Build Windows executable
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Run image-processing tests
+        run: python -m unittest -v test_distortioner.py
+
+      - name: Build standalone EXE
+        run: >-
+          python -m PyInstaller --noconfirm --clean --windowed --onefile
+          --name Distortioner --hidden-import=tkinterdnd2
+          --collect-all tkinterdnd2 distortioner.py
+
+      - name: Verify executable exists
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path 'dist/Distortioner.exe'
+          if ((Get-Item $exe).Length -lt 1000000) {
+            throw 'The executable is unexpectedly small; refusing to publish it.'
+          }
+          Write-Host "Built $exe ($((Get-Item $exe).Length) bytes)"
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Distortioner-Windows-x64
+          path: dist/Distortioner.exe
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,28 @@
+BUILDING THE STANDALONE WINDOWS APP
+
+Option A — build it on a Windows PC
+1. Install Python 3.12 (64-bit) from https://www.python.org/downloads/windows/.
+2. During setup, enable the Python Launcher. Add Python to PATH as well.
+3. Extract this folder to a normal folder (not inside the ZIP).
+4. Double-click build_windows.bat.
+5. When it finishes, open dist\Distortioner.exe.
+
+The builder creates an isolated .venv, installs the dependencies, runs the
+included image-processing tests, then packages the program with PyInstaller.
+The resulting EXE contains Python, Pillow, NumPy, TkinterDnD2 and the app code.
+It does not need a separate Python installation at runtime.
+
+Option B — build using GitHub Actions
+The file .github/workflows/build-windows.yml builds on a Windows runner when
+run manually (Actions > Build Windows executable > Run workflow), or when a
+version tag beginning with v is pushed. The workflow tests the image engine,
+builds Distortioner.exe and uploads it as an artifact.
+
+IMPORTANT
+- The build needs internet access to download Python packages and PyInstaller.
+- Windows SmartScreen may show an unrecognized-app warning because this EXE
+  is not code-signed. Only run software you obtained from a source you trust.
+- The GitHub Actions route requires this folder to be committed to a GitHub
+  repository with Actions enabled.
+- The Python GUI can be tested in this development environment, but the final
+  Windows binary must be run on Windows to validate the full desktop experience.
